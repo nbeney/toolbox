@@ -230,6 +230,8 @@ alias restic-self-update="sudo restic self-update"
 # Aliases — git
 #==============================================================================
 
+alias ghd=github-desktop
+
 alias ga="git add"
 alias gb="git branch"
 alias gba="git branch -a"
