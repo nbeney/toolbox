@@ -699,12 +699,10 @@ def sync(
                 local.fetch()
                 result = local.pull()
                 if result.returncode == 0:
-                    msg = (
-                        result.stdout.strip().splitlines()[0]
-                        if result.stdout.strip()
-                        else "Already up to date."
-                    )
-                    console.print(f"    [green]✓ {msg}[/green]")
+                    lines = result.stdout.strip().splitlines()
+                    msg = lines[0] if lines else ""
+                    if msg and msg.rstrip(".").lower() != "already up to date":
+                        console.print(f"    [green]✓ {msg}[/green]")
                 else:
                     console.print(
                         f"    [yellow]⚠ {result.stderr.strip() or result.stdout.strip()}[/yellow]"
